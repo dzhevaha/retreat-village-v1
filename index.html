@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retreat village map</title>  
+  
+</head>
+<body>
+<style>#boot{z-index:999;color:#f3efe4;background:#0f1a16;place-content:center;justify-items:center;gap:22px;font:500 16px/1.4 Onest,system-ui,sans-serif;transition:opacity .9s,visibility .9s;display:grid;position:fixed;inset:0}#boot.off{opacity:0;visibility:hidden}#boot svg{stroke-dasharray:90;width:68px;animation:2.6s ease-in-out infinite alternate bootdraw}#boot b{letter-spacing:.01em;font-size:24px;font-weight:500}#boot i{background:#ffffff24;width:min(260px,60vw);height:2px;display:block;overflow:hidden}#boot i:after{content:"";height:100%;transform:scaleX(var(--p,0));transform-origin:0;background:#f0b860;transition:transform .35s linear;display:block}#boot.build i:after{transition:transform 9s cubic-bezier(.1,.6,.3,1);transform:scaleX(.97)}#boot p{color:#b9c2b8;text-align:center;min-height:1.4em;margin:0}#boot button{font:inherit;color:#0f1a16;cursor:pointer;background:#f0b860;border:0;border-radius:99px;padding:10px 24px}#boot button[hidden]{display:none}@keyframes bootdraw{0%{stroke-dashoffset:90px}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){#boot svg{stroke-dasharray:none;animation:none}}</style>
+<div id="boot" role="status"><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 22 13 4l6 10 4-6 9 14z"/></svg><b>Retreat Village</b><i></i><p>Loading the map</p><button hidden>Try again</button></div>
+<script>(()=>{const B=document.getElementById('boot'),P=B.querySelector('p'),R=B.querySelector('button');let done=0;
+const fail=(t)=>{if(done)return;done=1;B.classList.remove('build');P.textContent=t;R.hidden=false};R.onclick=()=>location.reload();
+window.__boot={set:(v)=>{B.style.setProperty('--p',v*.7);P.textContent='Loading the map, '+Math.round(v*100)+'%'},build:()=>{P.textContent='Building the valley';B.classList.add('build')},ready:()=>{done=1;B.classList.add('off');setTimeout(()=>B.remove(),1200)},fail};
+addEventListener('error',(e)=>{if(e.error)fail(/webgl/i.test(e.message)?'Your browser could not start 3D graphics. Please try another browser.':'Something went wrong while opening the map.')});
+addEventListener('unhandledrejection',(e)=>{if(e.reason&&!done&&B.classList.contains('build'))fail('Something went wrong while opening the map.')})})()</script>
+<div id="stage"><canvas id="gl"></canvas><img id="plate" alt="" hidden><video id="flyVideo" muted playsinline hidden></video>
+  <svg id="spot" aria-hidden="true"><defs><mask id="m"><rect width="100%" height="100%" fill="#fff"/><g id="holes"></g></mask></defs><rect id="dim" width="100%" height="100%" mask="url(#m)"/><g id="lines"></g></svg>
+</div>
+<div id="pins"></div><div id="tip" role="status"></div>
+<header><button class="brand" aria-label="Retreat Village, back to map"><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 22 13 4l6 10 4-6 9 14z"/><path d="m9.500 9.700 3.500 2.600 3-2"/></svg><span>Retreat Village</span></button>
+  <nav id="filters" aria-label="Show places"></nav>
+  <div class="seg" hidden role="group" aria-label="What a click does">
+    <button data-mode="fly">Camera flight</button><button data-mode="orbit">Model in drawer</button><button data-mode="tour">Video tour in drawer</button></div>
+  <div class="tools"><button id="layer" hidden></button>
+    <div id="season" role="group" aria-label="Season"><button data-s="summer" aria-pressed="true">Summer</button><button data-s="winter" aria-pressed="false">Winter</button></div>
+    <button id="bookBtn" class="cta" aria-expanded="false" aria-controls="book">Book a stay</button></div></header>
+<div id="dock"><div class="dockhead"><p>Choose a place to fly there</p><button id="refsBtn">References</button></div><div id="cards"></div></div>
+<form id="book" hidden><h3>Book a stay</h3>
+  <div class="two"><label>Check in<input type="date" name="from" required></label><label>Check out<input type="date" name="to" required></label></div>
+  <div class="guests"><span>Guests</span><button type="button" data-g="-1" aria-label="Fewer guests">−</button><output name="guests">2</output><button type="button" data-g="1" aria-label="More guests">+</button></div>
+  <button class="cta">Check availability</button><p role="status"></p></form>
+<section id="info" aria-hidden="true" inert></section>
+<aside id="drawer" aria-hidden="true" inert><div class="media"><canvas id="view"></canvas><video id="tourVideo" playsinline hidden></video><div id="vpins"></div><div id="vcap"></div><div id="vtools"></div></div><div class="body"></div></aside>
+<div id="refs" hidden><h3>References for generation</h3><p>2560×1440 stills and 1920×1080 videos in the selected season. In development mode they are saved to the refs folder; from the built file the stills are downloaded.</p>
+  <button data-ref="stills">All stills (map and places)</button><button data-ref="fly">Flight videos</button><button data-ref="tour">Tour videos</button><output></output></div>
+<style id="hide">body>*:not(#boot):not(style):not(script){visibility:hidden}</style><script>(async()=>{const b=window.__boot;try{let r,n=0;for(let i=0;;i++){try{r=await fetch('./app-83f0be03.js');if(!r.ok)throw 0;break}catch(e){if(i>2)throw e;await new Promise(s=>setTimeout(s,1200))}}
+const rd=r.body.getReader(),c=[];for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;b.set(Math.min(1,n/867872))}
+b.build();document.getElementById('hide').remove();await new Promise(s=>requestAnimationFrame(()=>setTimeout(s,60)));await import(URL.createObjectURL(new Blob(c,{type:'text/javascript'})))}catch(e){console.error(e);b.fail(n0()?'Something went wrong while opening the map.':'The connection was lost. Please try again.')}function n0(){return document.getElementById('boot').classList.contains('build')}})()</script></body></html>
